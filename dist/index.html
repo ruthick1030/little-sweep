@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="theme-color" content="#192b3c">
+<title>Little Sweep — Home Quest</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="topbar"><div class="brand"><span class="brand-icon">✳</span><div><strong>LITTLE SWEEP</strong><small>HOME QUEST</small></div></div><div class="header-right"><span class="header-note">A LITTLE CLEANING ADVENTURE</span><button id="restart" class="restart">↻ <span>Restart</span></button></div></header>
+  <section class="game-layout">
+    <aside class="sidebar"><div class="eyebrow">YOUR MISSION</div><h1>A little mess.<br><em>A big adventure.</em></h1><p>Guide your tiny helper through every room. Pick up every speck and keep the fragile things safe!</p><div class="progress-card"><div class="progress-head"><span>HOME PROGRESS</span><b id="totalPercent">0%</b></div><div class="bar"><i id="totalBar"></i></div><div class="progress-foot"><span id="roomsDone">0 of 6 rooms clean</span><span>✦</span></div></div><div class="room-list" id="roomList"></div><div class="sidebar-tip"><span>✧</span><p><b>Careful now!</b><br>Touch a fragile item and the game is over.</p></div></aside>
+    <div class="play-column"><div class="room-header"><div><div class="eyebrow"><span id="roomNumber">ROOM 01</span> <span class="divider">/</span> THE HOME TOUR</div><h2 id="roomName">Living room</h2><p id="roomDesc">A cozy place to start your sweep.</p></div><div class="room-score"><span>ROOM CLEANED</span><strong id="roomPercent">0%</strong><div class="mini-bar"><i id="roomBar"></i></div></div></div>
+      <div class="board-wrap"><canvas id="game" width="960" height="600" aria-label="Robot vacuum game area"></canvas><div class="board-tag"><span class="pulse"></span> <span id="boardLabel">READY TO CLEAN</span></div><div id="overlay" class="overlay"><div class="modal"><div class="modal-icon" id="modalIcon">✳</div><div class="eyebrow" id="modalEyebrow">WELCOME HOME</div><h3 id="modalTitle">Ready, little sweeper?</h3><p id="modalText">Clean every speck in all six rooms. Watch out for the delicate items!</p><button id="startBtn" class="primary">Let's clean <span>✦</span></button><div class="modal-hint">ARROW KEYS / WASD &nbsp; · &nbsp; TOUCH CONTROLS</div></div></div></div>
+      <div class="under-board"><div class="legend"><span><i class="dirt-dot"></i> Dust to collect</span><span><i class="fragile-dot">!</i> Fragile — avoid!</span></div><div class="keyboard-hint">USE <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> TO MOVE</div></div>
+      <div class="touch-controls" aria-label="Movement controls"><button data-dir="up" aria-label="Move up">▲</button><div><button data-dir="left" aria-label="Move left">◀</button><button data-dir="down" aria-label="Move down">▼</button><button data-dir="right" aria-label="Move right">▶</button></div></div>
+    </div>
+  </section><footer><span>MADE FOR TINY HELPERS & BIG CLEANUPS</span><span>TAKE YOUR TIME · ENJOY THE SWEEP ✳</span></footer>
+</main><script src="game.js"></script>
+</body></html>
