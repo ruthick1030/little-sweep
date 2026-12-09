@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#0f1a24">
 <title>Little Sweep 3D — Robot Vacuum Simulator</title>
-<meta name="claude:search" content="A 3D robot vacuum simulator where you drive a LiDAR-mapping robot cleaner through a small home, an apartment, a townhome and a mansion. Manage battery, dustbin, mop water and brush tangles, return to an auto-empty dock, mop stains, and avoid socks, cables, pets and fragile vases. Played with keyboard or touch joystick, with a live map like a robot cleaner app.">
+<meta name="claude:search" content="A 3D robot vacuum simulator where you drive a LiDAR-mapping robot cleaner through a small home, an apartment, a townhome and a mansion. Manage battery, dustbin, mop water and brush tangles, return to an auto-empty dock, mop stains, and avoid socks, cables, pets and fragile vases. Short timed missions with stars, played with keyboard, click-to-go or touch joystick, with a live map like a robot cleaner app.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -16,11 +16,11 @@
 
 <div id="hud" class="hud hidden">
   <section class="panel mission">
-    <div class="mission-head"><span id="lvlName">Small Home</span><span id="timer" class="timer">4:00</span></div>
-    <div class="obj"><div class="obj-line"><span>Floor cleaned</span><b id="cleanPct">0%</b></div><div class="meter clean"><i id="cleanBar"></i><s id="cleanTarget"></s></div></div>
-    <div class="obj-line small"><span>Stains mopped</span><b id="stainCount">0/0</b></div>
-    <div class="obj-line small"><span>Debris picked up</span><b id="debrisCount">0</b></div>
-    <div id="objHint" class="obj-hint">Clean the floor, mop every stain, then dock.</div>
+    <div class="mission-head"><span id="mTitle">First sweep</span><span id="timer" class="timer">1:40</span></div>
+    <div class="time-bar" title="Finish before the marks for more stars"><i id="timeBar"></i><s class="s2"></s><s class="s3"></s></div>
+    <div class="obj"><div class="obj-line"><span id="goalLabel">Living room cleaned</span><b id="goalPct">0%</b></div><div class="meter clean"><i id="goalBar"></i><s id="goalTarget"></s></div></div>
+    <div class="obj-line small"><span>Score</span><b id="scoreVal">0</b></div>
+    <div id="objHint" class="obj-hint">Clean the living room.</div>
   </section>
 
   <section class="panel map-panel"><canvas id="map" width="240" height="180"></canvas><div class="map-cap"><span class="dot live"></span>LiDAR map</div></section>
@@ -39,26 +39,30 @@
       <button id="btnMop" class="act" title="Lift or lower the mop pads (V)">Mop on</button>
       <button id="btnDock" class="act" title="Drive back to the dock automatically (H)">Dock</button>
       <button id="btnTangle" class="act" title="Run the anti-tangle cutter (T)">Detangle</button>
-      <button id="btnCam" class="act" title="Switch camera (C)">Camera</button>
+      <button id="btnBoost" class="act boost" title="Speed boost (Space)">Boost</button>
     </div>
   </section>
 
-  <div class="top-buttons"><button id="btnPause" class="round" aria-label="Pause">❚❚</button><button id="btnMute" class="round" aria-label="Sound on or off">♪</button></div>
+  <div class="top-buttons"><button id="btnPause" class="round" aria-label="Pause">❚❚</button><button id="btnMute" class="round" aria-label="Sound on or off">♪</button><button id="btnCam" class="round" aria-label="Switch camera">⌖</button></div>
+  <div id="combo" class="combo hidden"></div>
+  <div id="floaters" class="floaters"></div>
   <div id="toasts" class="toasts" aria-live="polite"></div>
   <div id="labels" class="labels"></div>
   <div id="dockInfo" class="dock-info hidden"></div>
   <div id="downBanner" class="down-banner hidden" data-sub="">ROBOT DOWN</div>
   <div id="joy" class="joy" aria-label="Drive joystick"><div id="knob" class="knob"></div></div>
-  <div class="keys">W A S D drive · 1–4 suction · V mop · H dock · T detangle · C camera · P pause</div>
+  <div class="keys">W A S D or arrows move · click the floor to go there · Space boost · 1–4 suction · V mop · H dock · T detangle · C camera · P pause</div>
 </div>
 
 <div id="menu" class="overlay">
   <div class="sheet">
-    <div class="brand"><span class="logo"><i></i></span><div><h1>Little Sweep 3D</h1><p>Robot vacuum simulator · Hard mode</p></div></div>
-    <p class="lead">You are the robot. Map the house with LiDAR, vacuum every corner, mop the stains, look after your brushes, battery and dustbin, then park on the dock to finish the job. The robot is out if it breaks a vase, drives through a pet accident, spills the water bowl, falls down the stairs or runs its battery flat.</p>
+    <div class="brand"><span class="logo"><i></i></span><div><h1>Little Sweep 3D</h1><p>Robot vacuum simulator · 20 missions in 4 homes</p></div></div>
+    <p class="lead">You are the robot. Each mission is a short job with a timer: clean a room, suck up a spill or mop muddy paw prints. Finish fast for 3 stars. Move with W A S D, the arrow keys or the joystick, or just click the floor and the robot drives there. Careful: a broken vase, a pet accident, a spilled water bowl, a fall down the stairs or a flat battery puts the robot out.</p>
     <h2>Choose a home</h2>
     <div id="levelCards" class="cards"></div>
-    <div class="menu-actions"><button id="btnPlay" class="primary">Start cleaning</button><a class="ghost" href="classic/">Play the classic 2D version</a></div>
+    <h2 id="missionsTitle">Missions</h2>
+    <div id="missionList" class="missions"></div>
+    <div class="menu-actions"><button id="btnPlay" class="primary">Start mission</button><a class="ghost" href="classic/">Play the classic 2D version</a></div>
     <details class="how"><summary>How a real robot vacuum works here</summary>
       <ul>
         <li><b>LiDAR mapping:</b> the spinning turret builds the map as you explore.</li>
@@ -79,12 +83,12 @@
   <p id="resText"></p>
   <div id="resStars" class="stars"></div>
   <div id="resStats" class="stats"></div>
-  <div class="menu-actions"><button id="resNext" class="primary">Next home</button><button id="resRetry" class="ghost">Retry</button><button id="resMenu" class="ghost">Menu</button></div>
+  <div class="menu-actions"><button id="resNext" class="primary">Next mission</button><button id="resRetry" class="ghost">Retry</button><button id="resMenu" class="ghost">Menu</button></div>
 </div></div>
 
 <div id="pause" class="overlay hidden"><div class="sheet small">
   <h2>Paused</h2><p>The dust will wait. Press P or Esc to continue.</p>
-  <div class="menu-actions"><button id="pResume" class="primary">Resume</button><button id="pRetry" class="ghost">Restart home</button><button id="pMenu" class="ghost">Menu</button></div>
+  <div class="menu-actions"><button id="pResume" class="primary">Resume</button><button id="pRetry" class="ghost">Restart mission</button><button id="pMenu" class="ghost">Menu</button></div>
 </div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
