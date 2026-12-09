@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="theme-color" content="#151838">
+<title>Little Sweep — Home Quest</title><meta name="claude:search" content="An arcade cleaning game where you steer a little robot vacuum through eight homes, offices, a kitchen and a museum, sucking up dust, paw prints and spills before the timer runs out. Dodge moving fragile items, curious cats and a draining battery, grab power-ups and chain combos for stars. One tough Hard difficulty, with keyboard and touch controls."><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">✳</span><div><strong>LITTLE <b>SWEEP</b></strong><small>HOME QUEST</small></div></div>
+    <div class="top-actions">
+      <span class="life" aria-label="Lives"><span id="lives">♥</span></span>
+      <button id="muteBtn" class="restart icon-btn" aria-label="Toggle sound">🔊</button>
+      <button id="pauseBtn" class="restart icon-btn" aria-label="Pause game">⏸</button>
+      <button id="restart" class="restart" aria-label="Back to menu">☰ <span>MENU</span></button>
+    </div>
+  </header>
+  <section class="game-layout">
+    <div class="hud">
+      <div class="hud-level"><span class="hud-icon" id="modeIcon">🔥</span><div><span class="hud-label" id="modeLabel">HARD MODE</span><strong id="roomNumber">LEVEL 01</strong></div></div>
+      <div class="hud-progress"><div class="hud-line"><span class="hud-label">LEVEL CLEAN</span><strong id="roomPercent">0%</strong></div><div class="bar"><i id="roomBar"></i></div><span id="roomDesc" class="hud-sub">Small home · warm up</span></div>
+      <div class="hud-battery" id="batteryBox"><div class="hud-line"><span class="hud-label">🔋 BATTERY</span><strong id="batteryPercent">100%</strong></div><div class="bar battery-bar"><i id="batteryBar"></i></div><span id="batteryHint" class="hud-sub">Dock ⚡ recharges you</span></div>
+      <div class="hud-score"><div class="hud-line"><span class="hud-label">SCORE</span><strong id="score">0</strong></div><span id="bestScore" class="hud-sub">BEST 0</span><span id="roomsDone" class="hud-sub">0 levels cleared this run</span></div>
+    </div>
+    <div class="play-column">
+      <div class="board-wrap"><canvas id="game" width="960" height="600" aria-label="Robot vacuum game area"></canvas><div class="board-tag"><span class="pulse"></span> <span id="boardLabel">READY TO PLAY</span></div></div>
+      <div class="game-bottom"><div class="level-track"><div class="track-title">YOUR JOURNEY <span>·</span> <b id="roomName">SMALL HOME</b></div><div class="room-list" id="roomList" aria-label="Level progress"></div></div><div class="how-to"><span><i class="dirt-dot"></i> DUST & TRACKS</span><span>🟤 HOLD ON SPILLS</span><span><i class="fragile-dot">!</i> FRAGILE</span><span>⚡🧲🛡️ POWER-UPS</span><span>🐈 CATS STUN YOU</span></div><div class="keyboard-hint">MOVE <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> <span>DASH</span> <kbd class="wide">SPACE</kbd> <span>PAUSE</span> <kbd>P</kbd></div></div>
+      <div class="touch-controls" aria-label="Movement controls"><button data-dir="up" aria-label="Move up">▲</button><div><button data-dir="left" aria-label="Move left">◀</button><button data-dir="down" aria-label="Move down">▼</button><button data-dir="right" aria-label="Move right">▶</button></div><button class="dash-btn" data-action="dash" aria-label="Dash">💨 DASH</button></div>
+    </div>
+  </section>
+</main>
+<div id="overlay" class="overlay"><div class="modal">
+  <div class="modal-icon" id="modalIcon">✳</div>
+  <div class="eyebrow" id="modalEyebrow">PICK YOUR CHALLENGE</div>
+  <h1 id="modalTitle">Ready to roll?</h1>
+  <p id="modalText">Clean every speck before time runs out.</p>
+  <div id="statsBox" class="stats hidden"></div>
+  <div id="menuBox" class="menu-box">
+    <div class="menu-label" id="modeLabelRow">DIFFICULTY</div>
+    <div id="modeList" class="mode-list"></div>
+    <div id="modeBlurb" class="mode-blurb"></div>
+    <div class="menu-label">LEVEL <span id="levelName"></span></div>
+    <div id="levelSelect" class="level-select"></div>
+  </div>
+  <div class="modal-actions"><button id="startBtn" class="primary">PLAY GAME <span>▶</span></button><button id="menuBtn" class="ghost hidden">MENU</button></div>
+  <div class="modal-hint">ARROWS / WASD / CLICK-AND-HOLD TO MOVE · SPACE TO DASH · P TO PAUSE · M TO MUTE</div>
+</div></div>
+<script src="game.js"></script>
+</body></html>

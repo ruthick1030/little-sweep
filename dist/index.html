@@ -1,49 +1,93 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="theme-color" content="#151838">
-<title>Little Sweep — Home Quest</title><meta name="claude:search" content="An arcade cleaning game where you steer a little robot vacuum through eight homes, offices, a kitchen and a museum, sucking up dust, paw prints and spills before the timer runs out. Dodge moving fragile items, curious cats and a draining battery, grab power-ups and chain combos for stars. One tough Hard difficulty, with keyboard and touch controls."><link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0f1a24">
+<title>Little Sweep 3D — Robot Vacuum Simulator</title>
+<meta name="claude:search" content="A 3D robot vacuum simulator where you drive a LiDAR-mapping robot cleaner through a small home, an apartment, a townhome and a mansion. Manage battery, dustbin, mop water and brush tangles, return to an auto-empty dock, mop stains, and avoid socks, cables, pets and fragile vases. Played with keyboard or touch joystick, with a live map like a robot cleaner app.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="app">
-  <header class="topbar">
-    <div class="brand"><span class="brand-icon">✳</span><div><strong>LITTLE <b>SWEEP</b></strong><small>HOME QUEST</small></div></div>
-    <div class="top-actions">
-      <span class="life" aria-label="Lives"><span id="lives">♥</span></span>
-      <button id="muteBtn" class="restart icon-btn" aria-label="Toggle sound">🔊</button>
-      <button id="pauseBtn" class="restart icon-btn" aria-label="Pause game">⏸</button>
-      <button id="restart" class="restart" aria-label="Back to menu">☰ <span>MENU</span></button>
+<canvas id="view" aria-label="3D view of the house and the robot vacuum"></canvas>
+<div id="loading" class="loading"><div class="spinner"></div><span id="loadMsg">Loading the 3D engine…</span></div>
+
+<div id="hud" class="hud hidden">
+  <section class="panel mission">
+    <div class="mission-head"><span id="lvlName">Small Home</span><span id="timer" class="timer">4:00</span></div>
+    <div class="obj"><div class="obj-line"><span>Floor cleaned</span><b id="cleanPct">0%</b></div><div class="meter clean"><i id="cleanBar"></i><s id="cleanTarget"></s></div></div>
+    <div class="obj-line small"><span>Stains mopped</span><b id="stainCount">0/0</b></div>
+    <div class="obj-line small"><span>Debris picked up</span><b id="debrisCount">0</b></div>
+    <div id="objHint" class="obj-hint">Clean the floor, mop every stain, then dock.</div>
+  </section>
+
+  <section class="panel map-panel"><canvas id="map" width="240" height="180"></canvas><div class="map-cap"><span class="dot live"></span>LiDAR map</div></section>
+
+  <section class="panel robot">
+    <div class="robot-state"><span id="led" class="led"></span><span id="statusText">Docked · ready</span></div>
+    <div class="gauges">
+      <div class="g"><span>Battery</span><div class="meter"><i id="gBattery"></i></div><b id="vBattery">100%</b></div>
+      <div class="g"><span>Dustbin</span><div class="meter bin"><i id="gBin"></i></div><b id="vBin">0%</b></div>
+      <div class="g"><span>Clean water</span><div class="meter water"><i id="gWater"></i></div><b id="vWater">100%</b></div>
+      <div class="g"><span>Mop pad</span><div class="meter mop"><i id="gMop"></i></div><b id="vMop">Clean</b></div>
+      <div class="g"><span>Main brush</span><div class="meter brush"><i id="gBrush"></i></div><b id="vBrush">100%</b></div>
     </div>
-  </header>
-  <section class="game-layout">
-    <div class="hud">
-      <div class="hud-level"><span class="hud-icon" id="modeIcon">🔥</span><div><span class="hud-label" id="modeLabel">HARD MODE</span><strong id="roomNumber">LEVEL 01</strong></div></div>
-      <div class="hud-progress"><div class="hud-line"><span class="hud-label">LEVEL CLEAN</span><strong id="roomPercent">0%</strong></div><div class="bar"><i id="roomBar"></i></div><span id="roomDesc" class="hud-sub">Small home · warm up</span></div>
-      <div class="hud-battery" id="batteryBox"><div class="hud-line"><span class="hud-label">🔋 BATTERY</span><strong id="batteryPercent">100%</strong></div><div class="bar battery-bar"><i id="batteryBar"></i></div><span id="batteryHint" class="hud-sub">Dock ⚡ recharges you</span></div>
-      <div class="hud-score"><div class="hud-line"><span class="hud-label">SCORE</span><strong id="score">0</strong></div><span id="bestScore" class="hud-sub">BEST 0</span><span id="roomsDone" class="hud-sub">0 levels cleared this run</span></div>
-    </div>
-    <div class="play-column">
-      <div class="board-wrap"><canvas id="game" width="960" height="600" aria-label="Robot vacuum game area"></canvas><div class="board-tag"><span class="pulse"></span> <span id="boardLabel">READY TO PLAY</span></div></div>
-      <div class="game-bottom"><div class="level-track"><div class="track-title">YOUR JOURNEY <span>·</span> <b id="roomName">SMALL HOME</b></div><div class="room-list" id="roomList" aria-label="Level progress"></div></div><div class="how-to"><span><i class="dirt-dot"></i> DUST & TRACKS</span><span>🟤 HOLD ON SPILLS</span><span><i class="fragile-dot">!</i> FRAGILE</span><span>⚡🧲🛡️ POWER-UPS</span><span>🐈 CATS STUN YOU</span></div><div class="keyboard-hint">MOVE <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> <span>DASH</span> <kbd class="wide">SPACE</kbd> <span>PAUSE</span> <kbd>P</kbd></div></div>
-      <div class="touch-controls" aria-label="Movement controls"><button data-dir="up" aria-label="Move up">▲</button><div><button data-dir="left" aria-label="Move left">◀</button><button data-dir="down" aria-label="Move down">▼</button><button data-dir="right" aria-label="Move right">▶</button></div><button class="dash-btn" data-action="dash" aria-label="Dash">💨 DASH</button></div>
+    <div class="modes" id="modes" role="group" aria-label="Suction power"></div>
+    <div class="actions">
+      <button id="btnMop" class="act" title="Lift or lower the mop pads (V)">Mop on</button>
+      <button id="btnDock" class="act" title="Drive back to the dock automatically (H)">Dock</button>
+      <button id="btnTangle" class="act" title="Run the anti-tangle cutter (T)">Detangle</button>
+      <button id="btnCam" class="act" title="Switch camera (C)">Camera</button>
     </div>
   </section>
-</main>
-<div id="overlay" class="overlay"><div class="modal">
-  <div class="modal-icon" id="modalIcon">✳</div>
-  <div class="eyebrow" id="modalEyebrow">PICK YOUR CHALLENGE</div>
-  <h1 id="modalTitle">Ready to roll?</h1>
-  <p id="modalText">Clean every speck before time runs out.</p>
-  <div id="statsBox" class="stats hidden"></div>
-  <div id="menuBox" class="menu-box">
-    <div class="menu-label" id="modeLabelRow">DIFFICULTY</div>
-    <div id="modeList" class="mode-list"></div>
-    <div id="modeBlurb" class="mode-blurb"></div>
-    <div class="menu-label">LEVEL <span id="levelName"></span></div>
-    <div id="levelSelect" class="level-select"></div>
+
+  <div class="top-buttons"><button id="btnPause" class="round" aria-label="Pause">❚❚</button><button id="btnMute" class="round" aria-label="Sound on or off">♪</button></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="labels" class="labels"></div>
+  <div id="dockInfo" class="dock-info hidden"></div>
+  <div id="downBanner" class="down-banner hidden" data-sub="">ROBOT DOWN</div>
+  <div id="joy" class="joy" aria-label="Drive joystick"><div id="knob" class="knob"></div></div>
+  <div class="keys">W A S D drive · 1–4 suction · V mop · H dock · T detangle · C camera · P pause</div>
+</div>
+
+<div id="menu" class="overlay">
+  <div class="sheet">
+    <div class="brand"><span class="logo"><i></i></span><div><h1>Little Sweep 3D</h1><p>Robot vacuum simulator · Hard mode</p></div></div>
+    <p class="lead">You are the robot. Map the house with LiDAR, vacuum every corner, mop the stains, look after your brushes, battery and dustbin, then park on the dock to finish the job. The robot is out if it breaks a vase, drives through a pet accident, spills the water bowl, falls down the stairs or runs its battery flat.</p>
+    <h2>Choose a home</h2>
+    <div id="levelCards" class="cards"></div>
+    <div class="menu-actions"><button id="btnPlay" class="primary">Start cleaning</button><a class="ghost" href="classic/">Play the classic 2D version</a></div>
+    <details class="how"><summary>How a real robot vacuum works here</summary>
+      <ul>
+        <li><b>LiDAR mapping:</b> the spinning turret builds the map as you explore.</li>
+        <li><b>Suction modes:</b> Quiet, Balanced, Turbo and Max clean faster but drain the battery quicker. Carpets boost suction automatically and lift the mop.</li>
+        <li><b>Mopping:</b> stains need the wet mop. It uses clean water and the pad gets dirty, so it cleans worse until the dock washes it.</li>
+        <li><b>Brushes:</b> pet hair and cables tangle the main brush and weaken pickup. Run the anti-tangle cutter or let the dock do it.</li>
+        <li><b>Auto-empty dock:</b> it empties the dustbin, washes the mop, refills water, cuts hair and fast-charges.</li>
+        <li><b>AI obstacle detection:</b> the front camera labels socks, cables, toys, pet accidents and fragile things. Socks, cables and toys jam the brush. A pet accident, a broken vase or a spilled water bowl ends the run.</li>
+        <li><b>Cliff sensors:</b> approach the stairs slowly and the robot stops at the edge. Rush at them and it falls.</li>
+      </ul>
+    </details>
   </div>
-  <div class="modal-actions"><button id="startBtn" class="primary">PLAY GAME <span>▶</span></button><button id="menuBtn" class="ghost hidden">MENU</button></div>
-  <div class="modal-hint">ARROWS / WASD / CLICK-AND-HOLD TO MOVE · SPACE TO DASH · P TO PAUSE · M TO MUTE</div>
+</div>
+
+<div id="result" class="overlay hidden"><div class="sheet small">
+  <div id="resIcon" class="res-icon"></div>
+  <h2 id="resTitle">Job complete</h2>
+  <p id="resText"></p>
+  <div id="resStars" class="stars"></div>
+  <div id="resStats" class="stats"></div>
+  <div class="menu-actions"><button id="resNext" class="primary">Next home</button><button id="resRetry" class="ghost">Retry</button><button id="resMenu" class="ghost">Menu</button></div>
 </div></div>
+
+<div id="pause" class="overlay hidden"><div class="sheet small">
+  <h2>Paused</h2><p>The dust will wait. Press P or Esc to continue.</p>
+  <div class="menu-actions"><button id="pResume" class="primary">Resume</button><button id="pRetry" class="ghost">Restart home</button><button id="pMenu" class="ghost">Menu</button></div>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="game.js"></script>
-</body></html>
+</body>
+</html>

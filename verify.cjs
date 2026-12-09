@@ -2,7 +2,7 @@ const fs=require('fs'),vm=require('vm');
 const els={};
 function el(id){return els[id]??={style:{},dataset:{},classList:{add(){},remove(){},toggle(){},contains(){return false}},addEventListener(){},getContext(){return {}},innerHTML:'',textContent:''}}
 const sandbox={document:{getElementById:el,querySelectorAll:()=>[],addEventListener(){}},window:{addEventListener(){}},requestAnimationFrame(){},setTimeout(){},console,Math};
-const source=fs.readFileSync('dist/game.js','utf8')+`
+const source=fs.readFileSync('dist/classic/game.js','utf8')+`
 function check(c,msg){if(!c)throw Error(msg)}
 for(let i=1;i<difficulty.length;i++){const a=difficulty[i-1],b=difficulty[i];check(b.hazard>a.hazard&&b.walk>a.walk&&b.prints>=a.prints&&b.interval<a.interval,'difficulty does not rise at level '+(i+1))}
 check(difficulty.length===rooms.length,'tuning/room count mismatch');
