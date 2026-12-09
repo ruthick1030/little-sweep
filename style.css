@@ -129,3 +129,26 @@ h2{font-size:18px;margin:18px 0 10px}
 .down-banner::after{content:attr(data-sub);display:block;font-size:clamp(14px,2vw,20px);letter-spacing:0;margin-top:6px;text-shadow:0 2px 10px rgba(0,0,0,.6)}
 @keyframes downIn{from{opacity:0;transform:translate(-50%,-50%) scale(1.4)}}
 .hud.dead #view,.hud.dead .panel{filter:grayscale(.7)}
+
+/* ---- missions, combos, floaters ---- */
+.time-bar{position:relative;height:5px;border-radius:5px;background:#e6ecf0;margin:-2px 0 10px}
+.time-bar i{position:absolute;inset:0 auto 0 0;border-radius:5px;background:#2f7df6;width:100%}
+.time-bar s{position:absolute;top:-3px;bottom:-3px;width:2px;background:#f5b400}
+.time-bar .s2{left:25%}.time-bar .s3{left:45%}
+.missions{display:grid;gap:8px}
+.mission-row{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 12px;font-family:inherit;color:var(--ink)}
+.mission-row .num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#eef3f6;font-weight:800}
+.mission-row b{display:block;font-size:15px}.mission-row span{display:block;font-size:13px;color:var(--sub);font-weight:600;line-height:1.35}
+.mission-row em{font-style:normal;color:#f5b400;font-size:15px;letter-spacing:1px;white-space:nowrap}
+.mission-row.on{border-color:var(--accent);box-shadow:0 0 0 4px rgba(16,168,156,.15)}.mission-row.on .num{background:var(--accent);color:#fff}
+.mission-row.locked{opacity:.45;cursor:not-allowed}
+.combo{position:fixed;left:50%;top:88px;transform:translateX(-50%);z-index:7;font-weight:800;font-size:26px;color:#fff;background:linear-gradient(90deg,#f59e0b,#ef4444);padding:4px 16px;border-radius:14px;box-shadow:0 8px 20px rgba(239,68,68,.35);pointer-events:none}
+.combo.pop{animation:cpop .25s ease-out}@keyframes cpop{from{transform:translateX(-50%) scale(1.35)}}
+.floaters{position:fixed;inset:0;pointer-events:none;z-index:6}
+.fl{position:absolute;transform:translate(-50%,-50%);font-weight:800;font-size:16px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.55);animation:flup 1s ease-out forwards;white-space:nowrap}
+.fl.big{font-size:24px;color:#ffe066}
+@keyframes flup{to{transform:translate(-50%,-160%);opacity:0}}
+.act.boost{background:#fff4e0;border-color:#f0a020}.act.boost.on{background:#f0a020;color:#fff}
+.actions{grid-template-columns:repeat(4,1fr)}
+.toast.room{background:linear-gradient(90deg,#10a89c,#2f7df6);font-size:16px;padding:10px 18px}
+#map{cursor:crosshair}
